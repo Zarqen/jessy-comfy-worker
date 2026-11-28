@@ -14,5 +14,7 @@ RUN comfy model download --url https://huggingface.co/h94/IP-Adapter-FaceID/reso
 
 RUN comfy model download --url https://huggingface.co/h94/IP-Adapter/resolve/main/models/image_encoder/model.safetensors --relative-path models/clip_vision --filename CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors
 
-# InsightFace buffalo_l-Ordner bereitstellen (Modell laedt beim ersten Lauf)
-RUN mkdir -p /comfyui/models/insightface/models/buffalo_l
+# InsightFace buffalo_l WIRKLICH herunterladen und entpacken.
+# Achtung: KEIN leeres Verzeichnis anlegen! insightface ueberspringt den Download,
+# sobald der Ordner existiert, und crasht dann beim Laden (leere Fehlermeldung).
+RUN python -c "import urllib.request; urllib.request.urlretrieve('https://github.com/deepinsight/insightface/releases/download/model-zoo/buffalo_l.zip', '/tmp/buffalo_l.zip')" && python -m zipfile -e /tmp/buffalo_l.zip /comfyui/models/insightface/models/buffalo_l/ && ls /comfyui/models/insightface/models/buffalo_l/
